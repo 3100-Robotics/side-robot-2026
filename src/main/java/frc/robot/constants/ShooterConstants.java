@@ -11,7 +11,8 @@ import yams.motorcontrollers.SmartMotorControllerConfig;
 import yams.motorcontrollers.SmartMotorControllerConfig.ControlMode;
 
 public class ShooterConstants {
-  public static final SmartMotorControllerConfig flywheelMotorConstants =
+  public static final DCMotor flywheelMotor = DCMotor.getNEO(1);
+  public static final SmartMotorControllerConfig flywheelMotorConfig =
       new SmartMotorControllerConfig()
           .withControlMode(ControlMode.CLOSED_LOOP)
           // Feedback constants (PID), on the real robot and in simulation.
@@ -30,7 +31,6 @@ public class ShooterConstants {
           // Coast, so that the wheel spins down by itself instead of being braked to a stop.
           .withIdleMode(SmartMotorControllerConfig.MotorMode.COAST)
           .withStatorCurrentLimit(Amps.of(40))
-		  .withMotorType(SmartMotorControllerConfig.MotorType.NEO);
 
           // Telemetry name and how much to publish.
           .withTelemetry("ShooterMotor", SmartMotorControllerConfig.TelemetryVerbosity.HIGH);
